@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>老奶奶_老奶奶生活_银发生活关怀</title>
+<meta name="description" content="老奶奶品牌官方站，聚焦老奶奶日常生活、健康养护与温情陪伴，提供手作、助听、健步与社区互动资讯。">
+<meta name="keywords" content="老奶奶,老奶奶生活,银发生活,老奶奶关怀,老年陪伴">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f6f6a;
+  --brand-dark:#1f4f4b;
+  --brand-light:#dff0ee;
+  --accent:#c98a4b;
+  --accent-light:#f7ead9;
+  --ink:#1f2a2c;
+  --ink-soft:#4b5c5e;
+  --line:#dfe8e6;
+  --bg:#f7fbfa;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 12px 30px rgba(31,79,75,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.45vw + 14px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.container{width:min(1180px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:999}
+.skip:focus{left:1rem;top:1rem}
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.35rem;color:var(--brand-dark);letter-spacing:.02em}
+.logo-mark{width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:1.1rem;box-shadow:0 6px 16px rgba(47,111,106,.28)}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:.45rem .8rem;border-radius:10px;font-size:.95rem;cursor:pointer;
+}
+.site-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+.site-nav a{
+  display:block;padding:.55rem .8rem;border-radius:10px;font-weight:600;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+.site-nav a:hover,.site-nav a:focus{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#eef7f5 0%,#f8fbfa 55%,#f6ecdf 100%);
+  padding:clamp(2.5rem,6vw,5rem) 0 clamp(2rem,5vw,4rem);
+}
+.hero::after{
+  content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,138,75,.18),transparent 65%);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;position:relative;z-index:1}
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;background:#fff;color:var(--brand-dark);
+  border:1px solid var(--line);padding:.35rem .8rem;border-radius:999px;font-size:.86rem;font-weight:700;
+  box-shadow:0 4px 12px rgba(31,79,75,.06)
+}
+.hero h1{
+  font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.2;margin:.9rem 0 .8rem;letter-spacing:.01em;
+  color:var(--brand-dark)
+}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--ink-soft);max-width:56ch;margin:0 0 1.4rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.7rem 1.25rem;border-radius:999px;font-weight:700;border:1px solid transparent;cursor:pointer;
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 22px rgba(47,111,106,.25)}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);background:var(--brand-light)}
+.hero-figure{
+  position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  border:6px solid #fff;background:#fff;transform:rotate(-1.2deg)
+}
+.hero-figure img{aspect-ratio:4/3.2;object-fit:cover}
+.hero-caption{
+  position:absolute;left:14px;bottom:14px;right:14px;background:rgba(255,255,255,.92);
+  border-radius:14px;padding:.7rem .9rem;font-size:.88rem;color:var(--ink-soft);
+  box-shadow:0 8px 20px rgba(0,0,0,.08)
+}
+/* Stats */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  margin-top:clamp(2rem,4vw,3rem);
+}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem 1.1rem;text-align:center;transition:transform .2s,box-shadow .2s
+}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--brand);line-height:1.2}
+.stat span{font-size:.86rem;color:var(--ink-soft)}
+/* Sections */
+section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+.section-head{max-width:64ch;margin-bottom:1.8rem}
+.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.14em;font-size:.82rem;text-transform:uppercase}
+.section-head h2{
+  font-size:clamp(1.55rem,3.2vw,2.25rem);line-height:1.3;margin:.35rem 0 .6rem;color:var(--brand-dark)
+}
+.section-head p{color:var(--ink-soft);margin:0}
+/* Filter bar */
+.tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.4rem .95rem;font-size:.9rem;font-weight:600;cursor:pointer;transition:.2s
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search{
+  display:flex;align-items:center;gap:.5rem;margin-left:auto;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.3rem .8rem
+}
+.search input{border:0;outline:0;padding:.35rem;font-size:.92rem;min-width:12ch;background:transparent;font-family:inherit}
+.search input::placeholder{color:#9aa8a8}
+/* Cards */
+.grid{display:grid;gap:1.35rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;
+  animation:rise .5s ease both
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#cfe2df}
+.card-media{position:relative;overflow:hidden;background:var(--brand-light)}
+.card-media img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-tag{
+  position:absolute;left:.75rem;top:.75rem;background:rgba(255,255,255,.94);color:var(--brand-dark);
+  font-size:.78rem;font-weight:700;padding:.22rem .65rem;border-radius:999px
+}
+.card-body{padding:1.1rem 1.15rem 1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card h3{font-size:1.12rem;line-height:1.45;margin:0;color:var(--ink)}
+.card p{font-size:.94rem;color:var(--ink-soft);margin:0}
+.card-meta{font-size:.8rem;color:#7d8c8c;margin-top:auto;display:flex;justify-content:space-between;gap:.5rem}
+.card-actions{display:flex;gap:.45rem;padding:0 1.15rem 1.05rem}
+.mini{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .8rem;font-size:.82rem;
+  font-weight:700;color:var(--ink-soft);cursor:pointer;display:inline-flex;gap:.35rem;align-items:center;transition:.2s
+}
+.mini:hover{border-color:var(--brand);color:var(--brand-dark)}
+.mini.liked{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark)}
+.mini.saved{background:var(--accent-light);border-color:var(--accent);color:#8a5a24}
+.empty{
+  display:none;text-align:center;padding:2.5rem 1rem;color:var(--ink-soft);
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff
+}
+.empty.show{display:block}
+/* Feature band */
+.feature{
+  background:linear-gradient(120deg,#1f4f4b,#2f6f6a 60%,#3c7f78);
+  color:#eef7f5;border-radius:26px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;
+  position:relative;overflow:hidden
+}
+.feature::before{
+  content:"";position:absolute;left:-90px;bottom:-140px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,138,75,.28),transparent 70%)
+}
+.feature h2{font-size:clamp(1.5rem,3vw,2.05rem);margin:.4rem 0 .8rem;color:#fff;line-height:1.35}
+.feature p{color:#d6e9e6;margin:0 0 1.2rem}
+.feature-list{list-style:none;margin:0 0 1.4rem;padding:0;display:grid;gap:.55rem}
+.feature-list li{display:flex;gap:.6rem;align-items:flex-start;color:#e6f2f0;font-size:.96rem}
+.feature-list li::before{content:"●";color:var(--accent);font-size:.7rem;margin-top:.5rem}
+.feature-figure{position:relative;z-index:1;border-radius:20px;overflow:hidden;border:5px solid rgba(255,255,255,.16)}
+.feature-figure img{aspect-ratio:4/3;object-fit:cover}
+/* Two column info */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,2.8rem);align-items:start}
+.prose p{color:var(--ink-soft);margin:0 0 1rem}
+.prose h3{color:var(--brand-dark);font-size:1.2rem;margin:1.4rem 0 .5rem}
+.note{
+  background:var(--accent-light);border-left:5px solid var(--accent);border-radius:12px;
+  padding:1rem 1.15rem;font-size:.93rem;color:#6d4a1f
+}
+/* FAQ */
+.faq-list{display:grid;gap:.75rem;max-width:900px}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.2rem 1.1rem;transition:border-color .2s
+}
+details[open]{border-color:var(--brand);box-shadow:0 8px 20px rgba(47,111,106,.08)}
+summary{
+  cursor:pointer;font-weight:700;padding:.9rem 0;list-style:none;display:flex;justify-content:space-between;
+  gap:1rem;align-items:center;color:var(--brand-dark);font-size:1rem
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.3rem;color:var(--accent);line-height:1;transition:transform .2s}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 1rem;color:var(--ink-soft);font-size:.95rem}
+/* Timeline */
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.timeline li{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:1rem 1.15rem 1rem 3.2rem
+}
+.timeline li::before{
+  content:attr(data-step);position:absolute;left:1rem;top:1.1rem;width:28px;height:28px;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-size:.82rem;font-weight:800
+}
+.timeline strong{display:block;color:var(--brand-dark);margin-bottom:.15rem}
+.timeline span{color:var(--ink-soft);font-size:.93rem}
+/* CTA */
+.cta{
+  text-align:center;background:#fff;border:1px solid var(--line);border-radius:26px;
+  padding:clamp(1.8rem,4vw,3rem);box-shadow:var(--shadow)
+}
+.cta h2{font-size:clamp(1.5rem,3vw,2rem);color:var(--brand-dark);margin:.2rem 0 .7rem}
+.cta p{color:var(--ink-soft);max-width:60ch;margin:0 auto 1.4rem}
+.cta-actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+/* Footer */
+.site-footer{background:#16302e;color:#c9dedb;padding:clamp(2.2rem,5vw,3.2rem) 0 1.4rem;margin-top:clamp(2rem,5vw,4rem)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(1.4rem,4vw,2.5rem)}
+.site-footer h3{color:#fff;font-size:1.05rem;margin:0 0 .7rem}
+.site-footer p,.site-footer li{font-size:.92rem;color:#a9c7c4}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{color:#cfe6e3}
+.site-footer a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.85rem;color:#8fb0ad
+}
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#16302e;color:#fff;padding:.7rem 1.15rem;border-radius:999px;font-size:.9rem;font-weight:600;
+  box-shadow:0 12px 26px rgba(0,0,0,.25);transition:.28s;z-index:100
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* Top button */
+.to-top{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.15rem;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:.25s;z-index:60
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-dark)}
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-figure{transform:none}
+  .feature{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .site-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 4vw 1rem;display:none;box-shadow:0 14px 28px rgba(31,79,75,.12)
+  }
+  .site-nav.open{display:block}
+  .site-nav ul{flex-direction:column;gap:.15rem}
+  .site-nav a{padding:.7rem .8rem}
+  .search{margin-left:0;width:100%}
+  .tools{gap:.5rem}
+  .grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .stats{grid-template-columns:1fr 1fr;gap:.7rem}
+  .card-actions{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"老奶奶",
+  "url":"https://laonainai.example/",
+  "description":"老奶奶品牌官方站，聚焦老奶奶日常生活、健康养护与温情陪伴。",
+  "foundingDate":"2018",
+  "areaServed":"中国",
+  "knowsAbout":["老奶奶生活","银发生活","老年陪伴","老奶奶关怀"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"老奶奶",
+  "url":"https://laonainai.example/",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://laonainai.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="老奶奶 官方首页">
+      <span class="logo-mark" aria-hidden="true">奶</span>老奶奶
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">☰ 菜单</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#stories">老奶奶故事</a></li>
+        <li><a href="#life">生活提案</a></li>
+        <li><a href="#care">关怀服务</a></li>
+        <li><a href="#guide">陪伴指南</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">银发生活关怀 · 专注老奶奶日常</span>
+        <h1>让每一位<span>老奶奶</span>，被温柔照顾的细水长流</h1>
+        <p>老奶奶不只是一个称呼，她是我们记忆里递来热汤的手、缝补衣角的针线，也是需要被认真理解的银发生活主体。我们把老奶奶的生活经验、健康需求与陪伴方式，整理成可执行、可参与、可分享的日常方案。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#life">查看生活提案</a>
+          <a class="btn btn-ghost" href="#care">了解关怀服务</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=900&q=70" alt="一位老奶奶坐在窗边晒太阳，手里捧着热茶，神情安静">
+        <figcaption class="hero-caption">老奶奶的日常，值得被认真记录：一杯热茶、一段闲谈、一次被听见的讲述。</figcaption>
+      </figure>
+    </div>
+    <div class="container stats">
+      <div class="stat"><strong>8 年</strong><span>持续记录老奶奶生活</span></div>
+      <div class="stat"><strong>320+</strong><span>位老奶奶故事访谈</span></div>
+      <div class="stat"><strong>46 城</strong><span>银发生活互助据点</span></div>
+      <div class="stat"><strong>96%</strong><span>家属陪伴满意度反馈</span></div>
+    </div>
+  </section>
+
+  <!-- Stories -->
+  <section id="stories">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Stories</span>
+        <h2>老奶奶故事：把银发生活写进日常</h2>
+        <p>老奶奶的故事不需要宏大叙事，她们把日子过成秩序，把照顾变成手艺。下面这些访谈与记录，来自我们与老奶奶一起度过的一个个普通下午。</p>
+      </div>
+      <div class="tools" role="group" aria-label="故事筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="手作">手作</button>
+        <button class="chip" data-filter="健康">健康</button>
+        <button class="chip" data-filter="陪伴">陪伴</button>
+        <button class="chip" data-filter="饮食">饮食</button>
+        <label class="search">
+          <span aria-hidden="true">🔍</span>
+          <input id="storySearch" type="search" placeholder="搜索老奶奶故事关键词" aria-label="搜索老奶奶故事">
+        </label>
+      </div>
+      <div class="grid" id="storyGrid">
+        <article class="card" data-cat="手作">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1516727003284-a96541e51e9c?auto=format&fit=crop&w=700&q=70" alt="老奶奶戴着老花镜在阳台上缝补棉布衣物">
+            <span class="card-tag">手作</span>
+          </div>
+          <div class="card-body">
+            <h3>针线盒里的三十年：老奶奶的缝补哲学</h3>
+            <p>七十岁的老奶奶把旧毛衣拆成线，重新织成围巾。她说，东西不能轻易丢，日子也一样，补一补还能继续用。</p>
+            <div class="card-meta"><span>林阿梅 · 缝补访谈</span><span>12 分钟阅读</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-count="128">♥ <span>128</span></button>
+            <button class="mini save">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="健康">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=700&q=70" alt="老奶奶在社区医院测量血压并与医生交流">
+            <span class="card-tag">健康</span>
+          </div>
+          <div class="card-body">
+            <h3>晨起一杯温水：老奶奶的血压管理笔记</h3>
+            <p>规律起床、温和拉伸、按时记录血压，老奶奶用一本手写日历，把健康管理变成不慌不忙的日常仪式。</p>
+            <div class="card-meta"><span>社区健康站 · 记录</span><span>8 分钟阅读</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-count="94">♥ <span>94</span></button>
+            <button class="mini save">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="陪伴">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=700&q=70" alt="老奶奶与孙女并肩坐在沙发上一起看相册">
+            <span class="card-tag">陪伴</span>
+          </div>
+          <div class="card-body">
+            <h3>周末的相册时光：如何听老奶奶讲完一件事</h3>
+            <p>不要问“然后呢”，而是问“那时候您最喜欢哪一段”。和老奶奶聊天，关键是把时间还给她，让她慢慢说。</p>
+            <div class="card-meta"><span>家庭陪伴观察</span><span>10 分钟阅读</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-count="156">♥ <span>156</span></button>
+            <button class="mini save">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="饮食">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=700&q=70" alt="老奶奶在厨房用小砂锅熬煮软烂的蔬菜粥">
+            <span class="card-tag">饮食</span>
+          </div>
+          <div class="card-body">
+            <h3>少盐也香：老奶奶的软烂饮食方案</h3>
+            <p>把香菇、南瓜、山药切成小丁，用炖煮代替爆炒，老奶奶的餐桌既能照顾牙口，也能保住食物本来的鲜味。</p>
+            <div class="card-meta"><span>厨房实验记录</span><span>9 分钟阅读</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-count="112">♥ <span>112</span></button>
+            <button class="mini save">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="手作">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?auto=format&fit=crop&w=700&q=70" alt="老奶奶在社区活动室教邻居编竹篮">
+            <span class="card-tag">手作</span>
+          </div>
+          <div class="card-body">
+            <h3>社区编织课：老奶奶带出的互助小组</h3>
+            <p>从三个人到二十人，老奶奶的编织课成了社区固定聚会。她说，手上有事做，心里就不容易发慌。</p>
+            <div class="card-meta"><span>社区活动 · 现场</span><span>7 分钟阅读</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-count="87">♥ <span>87</span></button>
+            <button class="mini save">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="健康">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=70" alt="老奶奶在公园慢走，扶着护栏做伸展">
+            <span class="card-tag">健康</span>
+          </div>
+          <div class="card-body">
+            <h3>慢走二十分钟：老奶奶的关节养护节奏</h3>
+            <p>不追求步数，也不与人比较。老奶奶把散步当作一天里最放松的安排，走完坐在树下歇一会儿，再慢慢回家。</p>
+            <div class="card-meta"><span>银发运动指南</span><span>6 分钟阅读</span></div>
+          </div>
+          <div class="card-actions">
+            <button class="mini like" data-count="73">♥ <span>73</span></button>
+            <button class="mini save">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="emptyState">没有找到与“<span id="emptyWord"></span>”相关的老奶奶故事，换一个关键词试试。</div>
+    </div>
+  </section>
+
+  <!-- Life proposals -->
+  <section id="life" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Life</span>
+        <h2>老奶奶生活提案：把便利放进举手之间</h2>
+        <p>银发生活的核心不是“被照顾”，而是“更自如”。我们从老奶奶每天真正会遇到的场景出发，提出几组可落地的生活提案。</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=700&q=70" alt="老奶奶手边放着大字号按键的可视电话"></div>
+          <div class="card-body">
+            <h3>大字号通讯</h3>
+            <p>把常用联系人设成大字按钮，一键拨号。老奶奶不必反复翻找，也能随时和子女说上几句话。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=700&q=70" alt="老奶奶在浴室防滑垫上安装扶手的情景"></div>
+          <div class="card-body">
+            <h3>扶手与防滑</h3>
+            <p>在卫生间、床边和走廊加装扶手与防滑垫，是最省心的银发改造。花小钱，换的是老奶奶心里的踏实。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=70" alt="老奶奶餐桌上的分格餐盘与易握餐具"></div>
+          <div class="card-body">
+            <h3>易握餐具</h3>
+            <p>加粗手柄、防洒碗沿、带弧度的勺头。餐具顺手了，老奶奶吃饭的节奏就会慢下来，也吃得更有尊严。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1476703993599-0035a21b17a9?auto=format&fit=crop&w=700&q=70" alt="老奶奶在床头放置的助听与服药提醒设备"></div>
+          <div class="card-body">
+            <h3>听与记的提醒</h3>
+            <p>助听设备与服药提醒盒配合使用，减少忘记与重复。对老奶奶来说，清楚听见家人说话，比任何功能都重要。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature band -->
+  <section id="care">
+    <div class="container">
+      <div class="feature">
+        <div>
+          <span class="eyebrow" style="color:#f0c58f">Care</span>
+          <h2>老奶奶关怀服务：从一次上门到长期陪伴</h2>
+          <p>我们把老奶奶的真实需求拆成可以预约、可以追踪、可以回访的服务单元。每一次上门，都必须带着明确目标，也带着对老奶奶生活节奏的尊重。</p>
+          <ul class="feature-list">
+            <li>健康巡检：血压、血糖、睡眠与用药情况记录，异常即时反馈家属。</li>
+            <li>居家安全：扶手、照明、防滑与跌倒风险排查，出具改造清单。</li>
+            <li>陪伴聆听：每次 60 分钟以上的聊天与陪伴，不催促、不打断。</li>
+            <li>生活代办：代购、陪诊、缴费与手续协助，减少老奶奶奔波。</li>
+          </ul>
+          <a class="btn btn-primary" href="#join" style="background:#c98a4b;box-shadow:0 10px 22px rgba(201,138,75,.3)">预约老奶奶关怀服务</a>
+        </div>
+        <figure class="feature-figure">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=70" alt="护理人员坐在老奶奶身旁，耐心听她讲述当天的情况">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section id="guide" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="container">
+      <div class="two-col">
+        <div class="prose">
+          <span class="eyebrow">Guide</span>
+          <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);color:var(--brand-dark);margin:.35rem 0 .8rem">老奶奶陪伴指南：先理解，再行动</h2>
+          <p>很多家属问，怎样才能真正帮到老奶奶。答案往往不在“多做一点”，而在“做对一点”。老奶奶需要的是被当作一个有偏好、有习惯、有选择权的人，而不是一个等待被处理的家庭任务。</p>
+          <h3>一、先问意愿，再给方案</h3>
+          <p>老奶奶对生活有自己的判断。与其直接安排，不如先问：“您更愿意在家里，还是去活动中心？”把选项摆出来，她会更容易开口，也更愿意配合。</p>
+          <h3>二、把提醒变成约定</h3>
+          <p>固定的时间、固定的说法，比反复叮嘱有效。比如每天下午四点一起喝茶，顺带聊聊吃药和睡眠，老奶奶会把这当成习惯，而不是被监督。</p>
+          <h3>三、让老奶奶继续“有用”</h3>
+          <p>请老奶奶教你一道家常菜、一针缝法，或者让她决定周末吃什么。被需要的感觉，是银发生活里非常重要的支撑。</p>
+          <div class="note">小提示：与老奶奶交流时，语速放慢、音量适中、面向对方说话，避免隔着房间喊话。听力下降不等于理解力下降。</div>
+        </div>
+        <div>
+          <span class="eyebrow">Steps</span>
+          <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);color:var(--brand-dark);margin:.35rem 0 1rem">四步陪伴流程</h2>
+          <ol class="timeline">
+            <li data-step="1"><strong>建立联系</strong><span>第一次见面只做一件事：听老奶奶讲她愿意讲的部分，不急着记录需求。</span></li>
+            <li data-step="2"><strong>共同评估</strong><span>一起检查居家环境、作息、饮食与用药，形成一页纸的简单清单。</span></li>
+            <li data-step="3"><strong>约定频率</strong><span>按老奶奶的节奏安排探访与电话，把时间固定下来，减少反复沟通成本。</span></li>
+            <li data-step="4"><strong>回访调整</strong><span>每月回看一次记录，听听老奶奶的变化，再决定下一步做什么。</span></li>
+          </ol>
+          <figure style="margin:1.4rem 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=70" alt="老奶奶与陪伴者在厨房一起准备简单的午餐">
+            <figcaption style="padding:.7rem .9rem;font-size:.88rem;color:var(--ink-soft);background:#fff">陪伴不是替代，而是让老奶奶在自己的节奏里完成想做的事。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于老奶奶关怀的常见问答</h2>
+        <p>以下问题来自家属、社区工作者与老奶奶本人的真实提问，我们尽量给出具体、可执行的回答。</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>老奶奶不愿接受帮助，怎么办？</summary>
+          <p>先不要急着说服。可以从老奶奶擅长的部分入手，例如请她教做菜、帮忙挑菜，让她感到自己仍然是家庭中的参与者。帮助的语气要像邀请，而不是替代。</p>
+        </details>
+        <details>
+          <summary>如何判断老奶奶是否需要专业照护？</summary>
+          <p>留意三类信号：频繁跌倒或走路不稳、近期体重明显下降、反复忘记吃药或关火。出现其中任意两项，建议联系社区健康服务做一次全面评估。</p>
+        </details>
+        <details>
+          <summary>老奶奶抗拒使用助听设备怎么办？</summary>
+          <p>不要强调“您听不清”，而是强调“和家人说话更轻松”。可以先从看电视、听戏曲这类低压力场景开始，每天使用短时间，逐步适应。</p>
+        </details>
+        <details>
+          <summary>家里如何做低成本的适老化改造？</summary>
+          <p>优先处理湿滑区域和夜间动线：浴室放防滑垫、床边装感应小夜灯、马桶旁加扶手。三项总花费不高，却能明显降低跌倒风险。</p>
+        </details>
+        <details>
+          <summary>老奶奶的饮食要注意什么？</summary>
+          <p>保证蛋白质摄入，食物尽量软烂易嚼，少盐少油但不要无味。可以用香菇、番茄、山药等天然食材提升鲜味，帮助老奶奶保持食欲。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join / CTA -->
+  <section id="join">
+    <div class="container">
+      <div class="cta">
+        <span class="eyebrow">Join</span>
+        <h2>一起把老奶奶的日常照顾得更好</h2>
+        <p>无论你是家属、志愿者，还是愿意分享故事的老奶奶本人，都欢迎加入我们的银发生活互助网络。留下你的需求或经验，我们会认真读完并尽快回应。</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary" id="joinBtn">提交陪伴需求</button>
+          <button class="btn btn-ghost" id="copyLink">复制本页链接</button>
+          <button class="btn btn-ghost" id="shareBtn">分享给家人</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>老奶奶</h3>
+        <p>专注老奶奶生活记录与银发生活关怀，提供居家安全、健康巡检与陪伴聆听服务，让每一位老奶奶都被温柔看见。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#stories">老奶奶故事</a></li>
+          <li><a href="#life">生活提案</a></li>
+          <li><a href="#care">关怀服务</a></li>
+          <li><a href="#guide">陪伴指南</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li>服务热线：400-800-1960</li>
+          <li>服务时间：每日 08:00–20:00</li>
+          <li>社区网点：覆盖 46 座城市</li>
+          <li>邮箱：hello@laonainai.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 老奶奶 保留所有权利 · 用心记录每一位老奶奶的日常</span>
+      <span>老奶奶生活 · 银发生活 · 老年陪伴</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  // Mobile nav
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // Story filter
+  var chips = document.querySelectorAll('.chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#storyGrid .card'));
+  var searchInput = document.getElementById('storySearch');
+  var emptyState = document.getElementById('emptyState');
+  var emptyWord = document.getElementById('emptyWord');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = card.textContent.toLowerCase();
+      var ok = (activeCat === 'all' || cat === activeCat) && (q === '' || text.indexOf(q) > -1);
+      card.style.display = ok ? '' : 'none';
+      if(ok) visible++;
+    });
+    emptyWord.textContent = q;
+    emptyState.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // Like & Save
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count') || '0', 10);
+      var liked = btn.classList.toggle('liked');
+      span.textContent = liked ? base + 1 : base;
+      toast(liked ? '已为这篇老奶奶故事点赞' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      toast(saved ? '已收藏，稍后可在个人中心查看' : '已取消收藏');
+    });
+  });
+
+  // Join button
+  document.getElementById('joinBtn').addEventListener('click', function(){
+    toast('已收到你的陪伴需求，我们将在 1 个工作日内联系你');
+  });
+
+  // Copy link
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ toast('本页链接已复制，可分享给家人'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ toast('复制失败，请手动复制地址栏链接'); });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // Share
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var data = { title:'老奶奶 · 银发生活关怀', text:'一起关注老奶奶的日常生活与温柔陪伴', url: window.location.href };
+    if(navigator.share){
+      navigator.share(data).then(function(){ toast('感谢分享'); }).catch(function(){});
+    }else{
+      toast('请复制链接后分享给家人');
+    }
+  });
+
+  // Back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, { passive:true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+})();
+</script>
+</body>
+  </html>
